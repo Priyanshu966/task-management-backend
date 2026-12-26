@@ -4,10 +4,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 public class AuthResponse {
-    @NotBlank(message = "Token is required")
     private String token;
-
-    @NotNull(message = "User information is required")
+    private String tokenType;
     private UserResponse user;
 
     // Default constructor
@@ -15,8 +13,9 @@ public class AuthResponse {
     }
 
     // Parameterized constructor
-    public AuthResponse(String token, UserResponse user) {
+    public AuthResponse(String token, UserResponse user,String tokenType) {
         this.token = token;
+        this.tokenType = tokenType;
         this.user = user;
     }
 
@@ -34,5 +33,13 @@ public class AuthResponse {
 
     public void setUser(UserResponse user) {
         this.user = user;
+    }
+
+    public String getTokenType() {
+        return tokenType;
+    }
+
+    public void setTokenType(String tokenType) {
+        this.tokenType = tokenType;
     }
 }

@@ -3,6 +3,9 @@ package com.todo.task_management.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name="users")
 public class User {
@@ -20,12 +23,17 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    public User(Long id, String password, String name, String email) {
+    @OneToMany(mappedBy = "user",cascade = CascadeType.ALL,orphanRemoval = true)
+    private List<Task> tasks = new ArrayList<>();
+
+    public User(Long id,  String name, String email,String password) {
         this.id = id;
         this.password = password;
         this.name = name;
         this.email = email;
     }
+
+    public User(){};
 
     public Long getId() {
         return id;
