@@ -36,12 +36,19 @@ public class Task {
     @Column(name="due_date")
     private LocalDate dueDate;
 
-    @Column(name="created_at",updatable = false,insertable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="user_id",nullable = false)
     private User user;
+
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = LocalDateTime.now();
+    }
+
+    public Task(){};
 
     public Task(Long id, String title, String description, Priority priority, Category category, TaskStatus status, LocalDate dueDate, LocalDateTime createdAt, User user) {
         this.id = id;
