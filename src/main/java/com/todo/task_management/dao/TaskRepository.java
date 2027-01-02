@@ -12,5 +12,5 @@ public interface TaskRepository extends JpaRepository<Task,Long> {
 
     List<Task> findByUserId(Long userId);
     Optional<Task> findByIdAndUserId(Long taskId,Long userId);
-    void deleteByIdAndUserId(Long taskId,Long userId);
+    long deleteByIdAndUserId(Long taskId, Long userId);
 }

@@ -50,4 +50,34 @@ public class TaskRestController {
                 .status(HttpStatus.CREATED)
                 .body(response);
     }
+
+    @PutMapping("/{taskId}")
+    public ResponseEntity<TaskResponse> updateTask(
+            @PathVariable Long taskId,
+            @Valid @RequestBody TaskRequest request,
+            Authentication authentication
+    ) {
+
+        String email = authentication.getName();
+
+        TaskResponse response =
+                taskService.updateTask(taskId, request, email);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{taskId}")
+    public ResponseEntity<Void> deleteTask(
+            @PathVariable Long taskId,
+            Authentication authentication
+    ) {
+
+        String email = authentication.getName();
+
+        taskService.deleteTask(taskId, email);
+
+        return ResponseEntity.noContent().build();
+    }
+
+
 }
